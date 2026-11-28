@@ -48,7 +48,7 @@ export const addAction = async (value: AddActionInput) => {
   }
 
   await postgres.insert(schema.overtimes).values({
-    date: new Date(value.date),
+    date: value.date,
     duration: value.duration,
     note: value.note,
     credentialId: credential.id,

@@ -51,7 +51,6 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import { cn } from "cn";
-import { format } from "date-fns";
 import type { schema } from "db/postgres";
 import {
   Check,
@@ -135,7 +134,7 @@ const columns = [
   }),
   columnHelper.accessor("date", {
     cell: ({ getValue }) => {
-      return format(getValue(), "yyyy-MM-dd");
+      return getValue();
     },
   }),
   columnHelper.accessor("duration", {}),

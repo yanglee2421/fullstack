@@ -31,13 +31,13 @@ import { toast } from "@/components/ui/toast";
 import { addAction } from "@/server/auth";
 import { useForm } from "@tanstack/react-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { format } from "date-fns";
+import { format, parseISO } from "date-fns";
 import { ArchiveRestore, ChevronDownIcon, Loader, Save } from "lucide-react";
 import React from "react";
 import { z } from "zod";
 
 const schema = z.object({
-  date: z.iso.datetime(),
+  date: z.iso.date(),
   duration: z.int(),
   note: z.string(),
 });
@@ -64,7 +64,7 @@ export const Add = () => {
 
   const form = useForm({
     defaultValues: {
-      date: new Date().toISOString(),
+      date: format(new Date(), "yyyy-MM-dd"),
       duration: 8,
       note: "",
     },
@@ -98,7 +98,7 @@ export const Add = () => {
             <form.Field name="date">
               {(field) => {
                 const date = field.state.value
-                  ? new Date(field.state.value)
+                  ? parseISO(field.state.value)
                   : void 0;
 
                 const isInvalid =
@@ -129,7 +129,9 @@ export const Add = () => {
                           mode="single"
                           selected={date}
                           onSelect={(date) => {
-                            field.handleChange(date?.toISOString() || "");
+                            field.handleChange(
+                              date ? format(date, "yyyy-MM-dd") : "",
+                            );
                           }}
                           defaultMonth={date}
                         />

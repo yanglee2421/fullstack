@@ -5,6 +5,7 @@ import {
   pgSchema,
   pgTable,
   text,
+  timestamp,
 } from "drizzle-orm/pg-core";
 
 export const app = pgSchema("app");
@@ -19,21 +20,27 @@ export const credentials = pgTable("credentials", {
   accessToken: text("accessToken").notNull().unique(),
   displayName: text("displayName"),
 
-  createAt: date("createAt", { mode: "date" }).defaultNow(),
-  updateAt: date("updateAt", { mode: "date" })
+  createAt: timestamp("createAt", {
+    mode: "date",
+    withTimezone: true,
+  }).defaultNow(),
+  updateAt: timestamp("updateAt", { mode: "date", withTimezone: true })
     .defaultNow()
     .$onUpdateFn(() => new Date()),
 });
 
 export const overtimes = pgTable("overtimes", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
-  date: date("date", { mode: "date" }).notNull(),
+  date: date("date", { mode: "string" }).notNull(),
   duration: integer().default(8),
   note: text(),
   cashed: boolean().default(false),
 
-  createAt: date("createAt", { mode: "date" }).defaultNow(),
-  updateAt: date("updateAt", { mode: "date" })
+  createAt: timestamp("createAt", {
+    mode: "date",
+    withTimezone: true,
+  }).defaultNow(),
+  updateAt: timestamp("updateAt", { mode: "date", withTimezone: true })
     .defaultNow()
     .$onUpdateFn(() => new Date()),
 
