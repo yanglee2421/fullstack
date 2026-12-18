@@ -42,16 +42,19 @@ import {
 } from "@/components/ui/table";
 import { toast } from "@/components/ui/toast";
 import { useEffectReady } from "@/hooks/use-effect-ready";
+import type * as schema from "@/ioc/pgsql/schema";
 import { deleteAction, queryAction, updateAction } from "@/server/auth";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  columnGroupingFeature,
   createColumnHelper,
   flexRender,
-  getCoreRowModel,
-  useReactTable,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  tableFeatures,
+  useTable,
 } from "@tanstack/react-table";
 import { cn } from "cn";
-import type { schema } from "db/postgres";
 import {
   Check,
   Loader,
@@ -92,8 +95,13 @@ const useUpdateOvertime = () => {
 
 type Row = typeof schema.overtimes.$inferSelect;
 
-const columnHelper = createColumnHelper<Row>();
-const columns = [
+const features = tableFeatures({
+  rowSelectionFeature,
+  rowPaginationFeature,
+  columnGroupingFeature,
+});
+const columnHelper = createColumnHelper<typeof features, Row>();
+const columns = columnHelper.columns([
   columnHelper.display({
     id: "selection",
     header: ({ table }) => {
@@ -151,7 +159,7 @@ const columns = [
       return <ActionCell row={row.original} />;
     },
   }),
-];
+]);
 
 interface ActionCellProps {
   row: Row;
@@ -283,8 +291,8 @@ export const Overtimes = () => {
 
   const data = React.useMemo(() => query.data?.rows || [], [query.data]);
 
-  const table = useReactTable({
-    getCoreRowModel: getCoreRowModel(),
+  const table = useTable({
+    features,
     columns,
     data,
     getRowId: (row) => row.id.toString(),
@@ -326,7 +334,7 @@ export const Overtimes = () => {
     return table.getRowModel().rows.map((row) => {
       return (
         <TableRow key={row.id}>
-          {row.getVisibleCells().map((cell) => {
+          {row.getAllCells().map((cell) => {
             return (
               <TableCell key={cell.id}>
                 {cell.getIsPlaceholder() ||

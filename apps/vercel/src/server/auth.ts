@@ -1,7 +1,7 @@
 "use server";
 
 import { container } from "@/ioc";
-import { schema } from "db/postgres";
+import * as schema from "@/ioc/pgsql/schema";
 import { and, desc, eq, count as sqlCount } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
