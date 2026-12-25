@@ -8,7 +8,7 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
     ssr: {
-      noExternal: ["schema", "db"],
+      noExternal: [],
     },
   },
   modules: ["@nuxt/ui"],
@@ -16,11 +16,11 @@ export default defineNuxtConfig({
   nitro: {
     routeRules: {},
     externals: {
-      inline: ["schema", "db"],
+      inline: [],
     },
   },
 
   build: {
-    transpile: ["schema", "db"],
+    transpile: [],
   },
 });

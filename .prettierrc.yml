@@ -18,7 +18,7 @@ plugins:
 printWidth: 80
 proseWrap: "preserve"
 quoteProps: "as-needed"
-rangeEnd: null
+# rangeEnd: null
 rangeStart: 0
 requirePragma: false
 semi: true

@@ -1,8 +1,8 @@
 import { container } from "@/ioc";
-import { schema } from "db/postgres";
+import * as schema from "@/ioc/pgsql/schema";
+import { handle } from "@hono/vercel";
 import { createFactory } from "hono/factory";
 import { logger } from "hono/logger";
-import { handle } from "hono/vercel";
 
 interface Env {
   Variables: {};
@@ -13,7 +13,7 @@ const factory = createFactory<Env>({
   initApp: () => {},
 });
 
-const helloHanldes = factory.createHandlers(async (c) => {
+const helloHanldes = factory.defineHandler(async (c) => {
   const postgres = container.cradle.pgsql.client;
   const rows = await postgres.select().from(schema.overtimes);
 
@@ -43,7 +43,7 @@ const createRootApp = () => {
 const createMockApp = () => {
   const app = factory.createApp();
 
-  app.get("/hello", ...helloHanldes);
+  app.get("/hello", helloHanldes);
 
   return app;
 };
